@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Djaloe Coffee Roastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* ═══════════════════════════════════════════════
+       DJALOE COFFEE ROASTERY — style.css
+       ═══════════════════════════════════════════════ */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+    :root {
+      /* Light Mode — Aged Parchment */
+      --background: hsl(36, 32%, 89%);
+      --foreground: hsl(22, 45%, 12%);
+      --border: hsl(30, 18%, 72%);
+      --card: hsl(36, 28%, 94%);
+      --card-foreground: hsl(22, 45%, 12%);
+      --primary: hsl(28, 62%, 36%);
+      --primary-foreground: hsl(36, 32%, 96%);
+      --secondary: hsl(34, 22%, 84%);
+      --secondary-foreground: hsl(22, 45%, 15%);
+      --muted: hsl(34, 18%, 84%);
+      --muted-foreground: hsl(24, 18%, 42%);
+      --accent: hsl(28, 56%, 42%);
+      --font-sans: 'Inter', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --radius: 0.25rem;
+    }
+
+    .dark {
+      /* Dark Mode — Warm Espresso */
+      --background: hsl(26, 22%, 17%);
+      --foreground: hsl(36, 38%, 92%);
+      --border: hsl(26, 16%, 29%);
+      --card: hsl(26, 20%, 21%);
+      --card-foreground: hsl(36, 38%, 92%);
+      --primary: hsl(34, 58%, 55%);
+      --primary-foreground: hsl(26, 22%, 14%);
+      --secondary: hsl(26, 16%, 28%);
+      --secondary-foreground: hsl(36, 38%, 92%);
+      --muted: hsl(26, 16%, 24%);
+      --muted-foreground: hsl(34, 18%, 68%);
+      --accent: hsl(34, 58%, 55%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-color: var(--border); }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--background);
+      color: var(--foreground);
+      overflow-x: hidden;
+      transition: background-color 0.3s, color 0.3s;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-serif); }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; background: none; border: none; font-family: inherit; color: inherit; }
+
+    /* Grain overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px 128px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    @media (min-width: 768px) { .container { padding: 0 3rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 6rem; } }
+
+    .hidden-sm { display: none; }
+    @media (min-width: 640px) { .hidden-sm { display: inline-block; } }
+    .hidden-md { display: none; }
+    @media (min-width: 768px) { .hidden-md { display: flex; } }
+    .show-md { display: flex; }
+    @media (min-width: 768px) { .show-md { display: none; } }
+
+    .italic { font-style: italic; }
+    .muted { color: var(--muted-foreground); }
+    .primary-text { color: var(--primary); }
+    .font-normal { font-weight: 400; }
+
+    .vintage-rule {
+      display: flex; align-items: center; gap: 0.75rem;
+      color: hsl(from var(--primary) h s l / 0.5);
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-sans);
+    }
+    .vintage-rule::before, .vintage-rule::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, hsl(from var(--primary) h s l / 0.4), transparent);
+    }
+    @supports not (color: hsl(from red h s l)) {
+      .vintage-rule { color: hsl(28, 62%, 36%, 0.5); }
+      .dark .vintage-rule { color: hsl(34, 58%, 55%, 0.5); }
+      .vintage-rule::before, .vintage-rule::after { background: linear-gradient(to right, transparent, hsl(28, 62%, 36%, 0.4), transparent); }
+      .dark .vintage-rule::before, .dark .vintage-rule::after { background: linear-gradient(to right, transparent, hsl(34, 58%, 55%, 0.4), transparent); }
+    }
+
+    .glass-card {
+      background: hsl(from var(--card) h s l / 0.7);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border: 1px solid hsl(from var(--border) h s l / 0.5);
+    }
+    @supports not (color: hsl(from red h s l)) {
+      .glass-card { background: rgba(249, 242, 228, 0.7); border-color: rgba(196, 175, 145, 0.5); }
+      .dark .glass-card { background: rgba(55, 44, 36, 0.7); border-color: rgba(80, 64, 50, 0.5); }
+    }
+
+    .vintage-frame { position: relative; }
+    .vintage-frame::before {
+      content: ""; position: absolute; inset: 8px; border: 1px solid var(--primary); opacity: 0.25; pointer-events: none; z-index: 2;
+    }
+    .vintage-frame::after {
+      content: ""; position: absolute; inset: 4px; border: 1px solid var(--border); opacity: 0.4; pointer-events: none; z-index: 2;
+    }
+
+    .vignette::after {
+      content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, hsl(from var(--background) h s l / 0.7) 100%); pointer-events: none; z-index: 5;
+    }
+    @supports not (color: hsl(from red h s l)) {
+      .vignette::after { background: radial-gradient(ellipse at center, transparent 40%, rgba(218, 203, 180, 0.7) 100%); }
+      .dark .vignette::after { background: radial-gradient(ellipse at center, transparent 40%, rgba(52, 39, 30, 0.7) 100%); }
+    }
+
+    .section-bg-background { background-color: var(--background); }
+    .section-bg-card { background-color: var(--card); }
+
+    .fade-up, .fade-in, .scroll-fade, .scroll-fade-alt { opacity: 0; transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fade-up { transform: translateY(32px); }
+    .scroll-fade[data-direction="up"] { transform: translateY(24px); }
+    .scroll-fade[data-direction="left"] { transform: translateX(-24px); }
+    .scroll-fade[data-direction="right"] { transform: translateX(24px); }
+    .scroll-fade-alt[data-dir="up"] { transform: translateY(30px); }
+    .scroll-fade-alt[data-dir="down"] { transform: translateY(-30px); }
+    .fade-up.visible, .fade-in.visible, .scroll-fade.visible, .scroll-fade-alt.visible { opacity: 1; transform: translate(0); }
+
+    /* NAVBAR */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1.25rem 0; transition: padding 0.5s ease; animation: navSlideIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes navSlideIn { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .navbar.scrolled { padding: 0.75rem 0; }
+    .navbar .container { position: relative; }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; max-width: 64rem; margin: 0 auto; border-radius: 9999px; padding: 0.625rem 1.25rem; background: rgba(0,0,0,0.10); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.10); transition: all 0.7s ease; }
+    .navbar.scrolled .navbar-inner { background: hsl(from var(--card) h s l / 0.7); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); border-color: hsl(from var(--border) h s l / 0.5); box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+    @supports not (color: hsl(from red h s l)) {
+      .navbar.scrolled .navbar-inner { background: rgba(249, 242, 228, 0.7); border-color: rgba(196, 175, 145, 0.5); }
+      .dark .navbar.scrolled .navbar-inner { background: rgba(55, 44, 36, 0.7); border-color: rgba(80, 64, 50, 0.5); }
+    }
+    .logo-btn { background: none; border: none; cursor: pointer; flex-shrink: 0; }
+    .logo-inner { display: flex; align-items: center; gap: 0.375rem; }
+    .logo-line { display: inline-block; height: 1px; width: 1rem; background: var(--primary); opacity: 0.7; }
+    .logo-text { font-family: var(--font-serif); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--foreground); }
+    .logo-star { color: var(--primary); font-size: 0.625rem; line-height: 1; }
+    .nav-links { display: none; align-items: center; gap: 1.5rem; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-link { color: var(--muted-foreground); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.18em; transition: color 0.2s; position: relative; padding-bottom: 2px; }
+    .nav-link::after { content: ""; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--primary); transition: width 0.3s ease; }
+    .nav-link:hover { color: var(--foreground); }
+    .nav-link:hover::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 0.625rem; }
+    .nav-mobile-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .theme-toggle { width: 2rem; height: 2rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); color: var(--muted-foreground); transition: color 0.2s, border-color 0.2s; }
+    .theme-toggle:hover { color: var(--foreground); border-color: var(--primary); }
+    .btn-visit { background: var(--primary); color: var(--primary-foreground); padding: 0.5rem 1.25rem; border-radius: 9999px; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; transition: opacity 0.2s; }
+    .btn-visit:hover { opacity: 0.85; }
+    .hamburger { color: var(--foreground); padding: 0.25rem; }
+    .mobile-menu { display: none; position: absolute; top: 100%; left: 1rem; right: 1rem; margin-top: 0.5rem; border-radius: 1rem; padding: 1.5rem; flex-direction: column; gap: 0.25rem; box-shadow: 0 8px 24px rgba(0,0,0,0.14); background: hsl(from var(--card) h s l / 0.95); backdrop-filter: blur(20px) saturate(1.6); border: 1px solid hsl(from var(--border) h s l / 0.5); animation: menuIn 0.2s ease forwards; }
+    @supports not (color: hsl(from red h s l)) {
+      .mobile-menu { background: rgba(249, 242, 228, 0.95); border-color: rgba(196, 175, 145, 0.5); }
+      .dark .mobile-menu { background: rgba(55, 44, 36, 0.95); border-color: rgba(80, 64, 50, 0.5); }
+    }
+    .mobile-menu.open { display: flex; }
+    @keyframes menuIn { from { opacity: 0; transform: translateY(-16px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .mobile-nav-link { text-align: left; color: var(--muted-foreground); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.75rem 0; border-bottom: 1px solid var(--border); transition: color 0.2s; }
+    .mobile-nav-link:last-of-type { border-bottom: none; }
+    .mobile-nav-link:hover { color: var(--foreground); }
+    .mobile-visit { margin-top: 0.75rem; text-align: center; padding: 0.75rem 1.5rem; letter-spacing: 0.12em; border-radius: 9999px; display: block; }
+
+    /* HERO */
+    .hero { position: relative; width: 100%; height: 100dvh; min-height: 600px; display: flex; align-items: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-overlay-gradient { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to bottom, rgba(0,0,0,0.30), rgba(0,0,0,0.50), var(--background)); }
+    .dark .hero-overlay-gradient { background: linear-gradient(to bottom, rgba(0,0,0,0.30), rgba(0,0,0,0.50), hsl(26, 22%, 17%)); }
+    .hero-overlay-dark { position: absolute; inset: 0; z-index: 2; background: rgba(0,0,0,0.40); }
+    .hero-radial-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 40%, hsl(28, 50%, 20%), hsl(24, 35%, 10%) 60%, hsl(20, 20%, 5%)); animation: heroScale 2s ease-out both; }
+    @keyframes heroScale { from { transform: scale(1.08); } to { transform: scale(1); } }
+    .hero-hatch { position: absolute; inset: 0; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a96a' fill-opacity='1'%3E%3Cpath d='M0 0h1v40H0zm39 0h1v40h-1zM0 0h40v1H0zm0 39h40v1H0z'/%3E%3C/g%3E%3C/svg%3E"); background-size: 40px 40px; }
+    .hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 35% 45%, rgba(139, 90, 40, 0.5), transparent 70%); }
+    .hero-content { position: relative; z-index: 20; display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .hero-text-block { max-width: 64rem; padding-top: 6rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; }
+    .badge-line { display: inline-block; height: 1px; width: 2.5rem; background: var(--primary); opacity: 0.6; }
+    .badge-text { color: var(--primary); letter-spacing: 0.35em; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; }
+    .badge-dot { color: var(--primary); font-size: 0.75rem; opacity: 0.6; }
+    .badge-sub { color: var(--primary); letter-spacing: 0.25em; font-size: 0.6875rem; text-transform: uppercase; opacity: 0.7; }
+    .hero-h1 { font-family: var(--font-serif); font-weight: 500; color: #ffffff; line-height: 0.88; margin-bottom: 0.75rem; font-size: clamp(3.5rem, 11vw, 130px); }
+    .hero-h1.primary { color: var(--primary); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 4rem;}
+    .stat-item { text-align: center; }
+    @media (min-width: 768px) { .stat-item { text-align: left; } }
+    .stat-value { font-family: var(--font-serif); color: #ffffff; font-size: 1.5rem; margin-bottom: 0.25rem; }
+    @media (min-width: 768px) { .stat-value { font-size: 2.25rem; } }
+    .stat-label { font-size: 0.625rem; color: rgba(255,255,255,0.40); text-transform: uppercase; letter-spacing: 0.20em; }
+
+    /* ABOUT */
+    .about { padding: 7rem 0 9rem; position: relative; overflow: hidden; }
+    @media (min-width: 768px) { .about { padding: 9rem 0 11rem; } }
+    .watermark { position: absolute; top: 2rem; left: 0; width: 100%; overflow: hidden; opacity: 0.035; pointer-events: none; user-select: none; display: flex; justify-content: center; font-family: var(--font-serif); font-size: 12vw; color: var(--foreground); white-space: nowrap; line-height: 1; }
+    .about .vintage-rule { margin-bottom: 5rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 3.5rem; align-items: center; }
+    @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+    .section-h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); color: var(--foreground); line-height: 1.1; margin-bottom: 0.75rem; }
+    .about-body { margin: 2.5rem 0; display: flex; flex-direction: column; gap: 1.25rem; color: var(--muted-foreground); font-weight: 300; font-size: 0.875rem; line-height: 1.85; }
+    @media (min-width: 768px) { .about-body { font-size: 1rem; } }
+    .pull-quote { margin-top: 2.5rem; position: relative; padding-left: 1.5rem; }
+    .pull-quote-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--primary); }
+    .pull-quote-mark { font-family: var(--font-serif); color: var(--primary); opacity: 0.4; font-size: 2.5rem; line-height: 1; margin-bottom: 0.5rem; user-select: none; }
+    .pull-quote-text { font-family: var(--font-serif); font-style: italic; color: var(--foreground); font-size: 1.125rem; line-height: 1.4; }
+    @media (min-width: 768px) { .pull-quote-text { font-size: 1.25rem; } }
+    .tag-row { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .vintage-tag { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted-foreground); border: 1px solid var(--border); padding: 0.375rem 0.75rem; }
+    .about-image-wrap { height: 30rem; }
+    @media (min-width: 768px) { .about-image-wrap { height: 36.25rem; } }
+    .about-image { width: 100%; height: 100%; background: linear-gradient(135deg, rgba(120,63,0,0.7), hsl(26,22%,8%), hsl(20,15%,6%)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .about-image-inner { text-align: center; padding: 2rem; z-index: 1; position: relative; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .about-emoji { font-size: 5rem; filter: grayscale(1) contrast(1.5) brightness(0.75); margin-bottom: 0.25rem; }
+    .about-caption { color: rgba(255,255,255,0.30); font-size: 0.6875rem; letter-spacing: 0.30em; text-transform: uppercase; }
+    .about-sepia-overlay { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0.3; background: linear-gradient(135deg, rgba(180, 120, 40, 0.4), transparent 50%); }
+
+    /* PRODUCTS */
+    .products { padding: 7rem 0 9rem; position: relative; }
+    @media (min-width: 768px) { .products { padding: 9rem 0 11rem; } }
+    .products-grid-overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0.02; background-image: linear-gradient(var(--foreground) 1px, transparent 1px), linear-gradient(90deg, var(--foreground) 1px, transparent 1px); background-size: 60px 60px; }
+    .products .vintage-rule { margin-bottom: 1.5rem; }
+    .products-header { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 4rem; }
+    @media (min-width: 768px) { .products-header { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .products-title { font-size: clamp(2.25rem, 6vw, 3.75rem); color: var(--foreground); line-height: 1.1; }
+    .products-desc { color: var(--muted-foreground); font-weight: 300; font-size: 0.875rem; max-width: 18rem; line-height: 1.75; }
+    @media (min-width: 768px) { .products-desc { font-size: 1rem; } }
+    .products-cards { display: grid; grid-template-columns: 1fr; border: 1px solid var(--border); }
+    @media (min-width: 768px) { .products-cards { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .products-cards { grid-template-columns: 1fr 1fr 1fr; } }
+    .product-card { display: flex; flex-direction: column; border-bottom: 1px solid var(--border); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1); opacity: 0; transform: translateY(24px); }
+    .product-card.visible { opacity: 1; transform: translateY(0); }
+    @media (min-width: 1024px) {
+      .product-card:nth-child(3n+1), .product-card:nth-child(3n+2) { border-right: 1px solid var(--border); }
+      .product-card:nth-last-child(1), .product-card:nth-last-child(2), .product-card:nth-last-child(3) { border-bottom: none; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .product-card:nth-child(odd) { border-right: 1px solid var(--border); }
+      .product-card:nth-last-child(1), .product-card:nth-last-child(2) { border-bottom: none; }
+    }
+    @media (max-width: 767px) { .product-card:last-child { border-bottom: none; } }
+    .product-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .product-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.55) 100%); z-index: 1; }
+    .product-number { position: absolute; top: 0.75rem; left: 0.75rem; color: rgba(255,255,255,0.20); font-family: var(--font-serif); font-size: 0.75rem; z-index: 2; }
+    .product-roast-badge { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.125rem 0.5rem; border: 1px solid; background: rgba(0,0,0,0.30); backdrop-filter: blur(4px); }
+    .roast-light { color: #d97706; border-color: rgba(234, 179, 8, 0.4); }
+    .roast-medium { color: #b45309; border-color: rgba(245, 158, 11, 0.4); }
+    .roast-medium-dark { color: #c2410c; border-color: rgba(249, 115, 22, 0.4); }
+    .roast-dark { color: #b91c1c; border-color: rgba(239, 68, 68, 0.4); }
+    .dark .roast-light { color: #fbbf24; }
+    .dark .roast-medium { color: #fbbf24; }
+    .dark .roast-medium-dark { color: #fb923c; }
+    .dark .roast-dark { color: #f87171; }
+    .product-icon { font-size: 3.75rem; filter: grayscale(1) contrast(0.75) brightness(0.9); transition: transform 0.7s ease; position: relative; z-index: 2; }
+    .product-card:hover .product-icon { transform: scale(1.05); }
+    .product-origin-label { position: absolute; bottom: 0.75rem; left: 1rem; right: 1rem; z-index: 2; color: rgba(255,255,255,0.40); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.20em; }
+    .product-info { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+    .product-origin-tag { color: var(--primary); font-size: 0.6875rem; letter-spacing: 0.20em; text-transform: uppercase; }
+    .product-name { font-family: var(--font-serif); font-size: 1.25rem; color: var(--foreground); line-height: 1.2; }
+    .product-desc { color: var(--muted-foreground); font-size: 0.875rem; font-weight: 300; line-height: 1.7; flex: 1; }
+    .product-notes { padding-top: 0.75rem; border-top: 1px solid var(--border); opacity: 0.6; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .product-note { font-size: 0.6875rem; letter-spacing: 0.06em; color: var(--muted-foreground); border: 1px solid var(--border); padding: 0.25rem 0.625rem; text-transform: uppercase; }
+    .bg-gayo { background: linear-gradient(135deg, hsl(27,60%,22%), hsl(30,20%,25%), hsl(26,60%,12%)); }
+    .bg-flores { background: linear-gradient(135deg, hsl(42,60%,30%), hsl(36,55%,38%), hsl(36,60%,20%)); }
+    .bg-temanggung { background: linear-gradient(135deg, hsl(30,18%,30%), hsl(30,10%,35%), hsl(30,18%,22%)); }
+    .bg-toraja { background: linear-gradient(135deg, hsl(350,50%,25%), hsl(28,60%,22%), hsl(30,18%,22%)); }
+    .bg-java { background: linear-gradient(135deg, hsl(38,60%,42%), hsl(44,65%,48%), hsl(38,62%,32%)); }
+    .bg-bali { background: linear-gradient(135deg, hsl(180,40%,28%), hsl(36,55%,38%), hsl(30,18%,28%)); }
+    .bg-default { background: linear-gradient(135deg, hsl(30,30%,30%), hsl(20,20%,20%)); }
+
+    /* GALLERY */
+    .gallery { padding: 7rem 0 0; overflow: hidden; }
+    .gallery-header { margin-bottom: 3.5rem; }
+    .gallery .vintage-rule { margin-bottom: 2.5rem; }
+    .gallery-title-row { display: flex; flex-direction: column; gap: 1.5rem; }
+    @media (min-width: 768px) { .gallery-title-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .gallery-title { font-size: clamp(2.25rem, 6vw, 3.75rem); color: var(--foreground); }
+    .gallery-desc { color: var(--muted-foreground); max-width: 18rem; font-weight: 300; font-size: 0.875rem; line-height: 1.75; text-align: right; }
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-item { position: relative; overflow: hidden; }
+    .gallery-item:not(:last-child) { border-right: 1px solid var(--border); }
+    @media (max-width: 1023px) {
+      .gallery-item:nth-child(2) { border-right: none; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    .gallery-inner { aspect-ratio: 3 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; position: relative; transition: transform 0.7s ease; }
+    .gallery-item:hover .gallery-inner { transform: scale(1.03); }
+    .g1 { background: linear-gradient(135deg, hsl(27,55%,30%), hsl(30,18%,12%)); }
+    .g2 { background: linear-gradient(135deg, hsl(30,18%,30%), hsl(30,10%,12%)); }
+    .g3 { background: linear-gradient(135deg, hsl(26,60%,10%), hsl(30,20%,5%)); }
+    .g4 { background: linear-gradient(135deg, hsl(36,55%,35%), hsl(26,60%,12%)); }
+    .gallery-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%); }
+    .gallery-dbl-border-outer { position: absolute; inset: 0.75rem; border: 1px solid rgba(255,255,255,0.10); pointer-events: none; z-index: 1; }
+    .gallery-dbl-border-inner { position: absolute; inset: 1.25rem; border: 1px solid rgba(255,255,255,0.05); pointer-events: none; z-index: 1; }
+    .gallery-icon { font-size: 4rem; filter: grayscale(1) brightness(0.75) contrast(1.25); position: relative; z-index: 2; }
+    @media (min-width: 768px) { .gallery-icon { font-size: 4.5rem; } }
+    .gallery-meta { position: relative; z-index: 2; text-align: center; }
+    .gallery-no { color: rgba(255,255,255,0.20); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.20em; margin-bottom: 0.25rem; }
+    .gallery-label { color: rgba(255,255,255,0.60); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.20em; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 7rem 0 9rem; position: relative; overflow: hidden; }
+    @media (min-width: 768px) { .testimonials { padding: 9rem 0 11rem; } }
+    .testimonials .vintage-rule { margin-bottom: 2.5rem; }
+    .testimonials-header { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 4rem; }
+    @media (min-width: 768px) { .testimonials-header { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .testimonials-title { font-size: clamp(2.25rem, 6vw, 3.75rem); color: var(--foreground); }
+    .rating-stamp { display: flex; align-items: center; gap: 1.5rem; border: 1px solid var(--border); padding: 1rem 1.5rem; }
+    .rating-number { font-family: var(--font-serif); font-size: 1.875rem; color: var(--foreground); font-weight: 700; line-height: 1; margin-bottom: 0.25rem; }
+    .stars { color: #f59e0b; letter-spacing: 0.1em; font-size: 0.875rem; }
+    .rating-label { color: var(--muted-foreground); font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.20em; margin-top: 0.375rem; }
+    .rating-divider { width: 1px; height: 3rem; background: var(--border); }
+    .rating-right { text-align: right; color: var(--muted-foreground); font-size: 0.6875rem; }
+    .google-star { font-family: var(--font-serif); font-size: 1.125rem; color: var(--foreground); }
+    .google-text { text-transform: uppercase; letter-spacing: 0.20em; }
+    .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .testimonials-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    @media (min-width: 1024px) { .testimonials-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .testimonial-card { background: var(--background); border: 1px solid var(--border); padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; transition: opacity 0.6s ease, transform 0.6s ease; opacity: 0; transform: translateY(28px); position: relative; }
+    @media (min-width: 768px) { .testimonial-card { padding: 2rem; } }
+    .testimonial-card.visible { opacity: 1; transform: translateY(0); }
+    .testimonial-quote { font-family: var(--font-serif); font-size: 3.75rem; color: var(--primary); opacity: 0.2; line-height: 1; user-select: none; margin-bottom: -0.5rem; }
+    .testimonial-text { font-family: var(--font-serif); font-style: italic; color: var(--foreground); font-size: 0.875rem; font-weight: 300; line-height: 1.7; flex: 1; }
+    @media (min-width: 768px) { .testimonial-text { font-size: 1rem; } }
+    .testimonial-footer { border-top: 1px solid var(--border); padding-top: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar { height: 2.25rem; width: 2.25rem; border-radius: 9999px; border: 1px solid var(--primary); opacity: 0.1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--font-serif); font-weight: 600; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+    .author-name { font-weight: 500; font-size: 0.875rem; line-height: 1.2; color: var(--foreground); }
+    .author-loc { color: var(--muted-foreground); font-size: 0.75rem; }
+    .testimonial-stars { display: flex; gap: 0.125rem; }
+    .star-filled { color: #f59e0b; fill: #f59e0b; }
+    .star-empty { color: var(--border); fill: var(--border); }
+    .testimonial-date { color: var(--muted-foreground); opacity: 0.5; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.20em; }
+    .testimonials-cta { margin-top: 3.5rem; text-align: center; }
+    .btn-reviews { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--primary); border: 1px solid var(--primary); padding: 0.875rem 2.5rem; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.22em; transition: background 0.3s, color 0.3s, opacity 0.3s; opacity: 1; border-color: color-mix(in srgb, var(--primary) 40%, transparent); }
+    .btn-reviews:hover { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+    /* CONTACT */
+    .contact { padding: 7rem 0 9rem; position: relative; overflow: hidden; }
+    @media (min-width: 768px) { .contact { padding: 9rem 0 11rem; } }
+    .contact-hatch { position: absolute; top: 0; right: 0; width: 16rem; height: 16rem; opacity: 0.04; pointer-events: none; background-image: repeating-linear-gradient(45deg, var(--foreground) 0, var(--foreground) 1px, transparent 0, transparent 50%); background-size: 8px 8px; }
+    .contact .vintage-rule { margin-bottom: 3.5rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; }
+    @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 6rem; } }
+    .contact-desc { color: var(--muted-foreground); font-weight: 300; margin-bottom: 3rem; max-width: 22rem; line-height: 1.85; font-size: 0.875rem; }
+    @media (min-width: 768px) { .contact-desc { font-size: 1rem; } }
+    .contact-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-item { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem; border: 1px solid var(--border); background: var(--card); transition: border-color 0.3s; }
+    .contact-item-link { text-decoration: none; cursor: pointer; }
+    .contact-item-link:hover { border-color: color-mix(in srgb, var(--primary) 50%, transparent); }
+    .contact-item-link:hover .contact-icon-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .contact-item-link:hover .contact-arrow { color: var(--primary); transform: translateX(4px); }
+    .contact-icon { height: 2.75rem; width: 2.75rem; border: 1px solid; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .contact-icon-primary { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--primary); }
+    .contact-icon-muted { border-color: var(--border); background: var(--muted); color: var(--foreground); }
+    .contact-info { flex: 1; }
+    .contact-title { font-weight: 500; font-size: 0.875rem; margin-bottom: 0.125rem; text-transform: uppercase; letter-spacing: 0.20em; color: var(--foreground); }
+    .contact-sub { color: var(--muted-foreground); font-size: 0.875rem; font-weight: 300; }
+    .contact-arrow { color: var(--muted-foreground); opacity: 0.4; transition: color 0.2s, transform 0.2s; }
+    .contact-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; }
+    @media (min-width: 768px) { .contact-card { padding: 2.5rem; } }
+    .contact-card-title { font-family: var(--font-serif); font-size: 1.5rem; color: var(--foreground); margin-bottom: 0.25rem; }
+    .contact-card-sub { color: var(--muted-foreground); font-size: 0.875rem; font-weight: 300; margin-bottom: 2rem; }
+    .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 2rem; }
+    .social-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1.25rem; background: var(--background); border: 1px solid var(--border); transition: border-color 0.2s; }
+    .social-item:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent); }
+    .social-icon { font-size: 1.5rem; color: var(--muted-foreground); transition: color 0.2s; }
+    .social-item:hover .social-icon { color: var(--foreground); }
+    .social-label { font-size: 0.6875rem; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.20em; transition: color 0.2s; }
+    .social-item:hover .social-label { color: var(--foreground); }
+    .store-section { border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .store-title { font-size: 0.6875rem; font-weight: 600; color: var(--foreground); text-transform: uppercase; letter-spacing: 0.20em; margin-bottom: 1rem; }
+    .store-list { display: flex; flex-direction: column; gap: 0.625rem; }
+    .store-item { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--background); border: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.875rem; transition: border-color 0.2s, color 0.2s; }
+    .store-item:hover { border-color: color-mix(in srgb, var(--primary) 50%, transparent); color: var(--foreground); }
+
+    /* FOOTER */
+    .footer { background: var(--background); border-top: 1px solid var(--border); position: relative;}
+    .footer-top { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); opacity: 0.5; }
+    @media (min-width: 768px) { .footer-top { padding: 1rem 3rem; } }
+    @media (min-width: 1024px) { .footer-top { padding: 1rem 6rem; } }
+    .footer-top-text { font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.30em; color: var(--primary); opacity: 0.5; }
+    .footer-inner { padding: 2.5rem 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+    @media (min-width: 768px) { .footer-inner { flex-direction: row; justify-content: space-between; padding: 2.5rem 3rem; } }
+    @media (min-width: 1024px) { .footer-inner { padding: 2.5rem 6rem; } }
+    .footer-brand { text-align: center; }
+    @media (min-width: 768px) { .footer-brand { text-align: left; } }
+    .footer-logo { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.625rem; }
+    @media (min-width: 768px) { .footer-logo { justify-content: flex-start; } }
+    .footer-line { display: inline-block; width: 1.5rem; height: 1px; background: var(--primary); opacity: 0.5; }
+    .footer-logo-text { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--foreground); }
+    .footer-star { color: var(--primary); font-size: 0.75rem; }
+    .footer-tagline { font-family: var(--font-serif); font-style: italic; font-size: 0.6875rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted-foreground); }
+    .footer-copy { text-align: center; }
+    @media (min-width: 768px) { .footer-copy { text-align: right; } }
+    .footer-copyright { color: var(--muted-foreground); font-size: 0.6875rem; font-weight: 300; letter-spacing: 0.06em; }
+    .footer-est { color: var(--muted-foreground); font-size: 0.625rem; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.20em; opacity: 0.5; }
+    .admin-link { margin-top: 10px; font-size: 0.7rem; color: var(--primary); cursor: pointer; text-decoration: underline; background:none; border:none; padding:0; display:inline-block;}
+
+    /* CMS MODAL STYLES */
+    .cms-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+      z-index: 99999; display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .cms-overlay.active { opacity: 1; pointer-events: auto; }
+    .cms-modal {
+      background: var(--card); width: 90%; max-width: 800px; max-height: 90vh;
+      border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); font-family: var(--font-sans);
+    }
+    .cms-header {
+      padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+      background: var(--background);
+    }
+    .cms-title { font-family: var(--font-serif); font-size: 1.5rem; color: var(--foreground); }
+    .cms-close { font-size: 1.5rem; color: var(--muted-foreground); cursor: pointer; background:none; border:none; }
+    .cms-tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--background); }
+    .cms-tab { flex: 1; text-align: center; padding: 1rem; cursor: pointer; color: var(--muted-foreground); font-weight: 500; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; transition: 0.2s; border-bottom: 2px solid transparent; }
+    .cms-tab.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--card); }
+    .cms-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+    .cms-list { display: flex; flex-direction: column; gap: 1rem; }
+    .cms-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--background); }
+    .cms-item-info strong { display: block; color: var(--foreground); margin-bottom: 0.25rem; }
+    .cms-item-info span { font-size: 0.8rem; color: var(--muted-foreground); }
+    .cms-actions { display: flex; gap: 0.5rem; }
+    .cms-btn { padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.75rem; cursor: pointer; text-transform: uppercase; font-weight: 600; border: none; }
+    .btn-edit { background: var(--primary); color: var(--primary-foreground); }
+    .btn-delete { background: #b91c1c; color: white; }
+    .btn-add { background: var(--primary); color: var(--primary-foreground); display: block; width: 100%; padding: 1rem; text-align: center; border-radius: 6px; margin-bottom: 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;}
+    
+    /* CMS Form Styles */
+    .cms-form { display: none; flex-direction: column; gap: 1rem; }
+    .cms-form.active { display: flex; }
+    .cms-form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .cms-form label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-foreground); }
+    .cms-form input, .cms-form textarea, .cms-form select {
+      padding: 0.75rem; border: 1px solid var(--border); border-radius: 4px; background: var(--background); color: var(--foreground); font-family: inherit;
+    }
+    .cms-form textarea { resize: vertical; min-height: 100px; }
+    .cms-form-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+    .cms-btn-save { flex: 1; background: var(--primary); color: var(--primary-foreground); padding: 0.75rem; border-radius: 4px; font-weight: 600; cursor: pointer; border: none;}
+    .cms-btn-cancel { flex: 1; background: var(--background); color: var(--foreground); border: 1px solid var(--border); padding: 0.75rem; border-radius: 4px; font-weight: 600; cursor: pointer;}
+    
+    #loadingMsg { text-align: center; padding: 2rem; color: var(--muted-foreground); font-style: italic;}
+
+    /* LOGIN PAGE STYLES */
+    body.locked { overflow: hidden; height: 100vh; }
+    .login-overlay {
+      position: fixed; inset: 0; z-index: 999999;
+      background: var(--background);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+    }
+    .login-overlay.active { opacity: 1; pointer-events: auto; }
+    .login-overlay::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.6) 100%);
+      pointer-events: none; z-index: 1;
+    }
+    .login-card {
+      position: relative; z-index: 2; background: var(--card); border: 1px solid var(--border);
+      padding: 3rem 2rem; border-radius: 8px; width: 90%; max-width: 400px;
+      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .login-logo { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .login-logo .logo-text { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--foreground); }
+    .login-logo .logo-star { color: var(--primary); font-size: 0.8rem; }
+    .login-title { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--foreground); }
+    .login-subtitle { font-size: 0.85rem; color: var(--muted-foreground); margin-bottom: 2rem; }
+    .login-input-group { margin-bottom: 1rem; text-align: left; }
+    .login-label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-foreground); margin-bottom: 0.5rem; }
+    .login-input { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 4px; background: var(--background); color: var(--foreground); font-family: inherit; }
+    .login-input:focus { outline: 1px solid var(--primary); }
+    .login-error { color: #dc2626; font-size: 0.8rem; min-height: 1.2rem; margin-bottom: 1rem; font-style: italic; }
+    .login-btn-admin { width: 100%; background: var(--primary); color: var(--primary-foreground); padding: 0.875rem; border-radius: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; border: none; cursor: pointer; transition: opacity 0.2s; margin-bottom: 0.75rem; }
+    .login-btn-admin:hover { opacity: 0.9; }
+    .login-btn-guest { width: 100%; background: transparent; color: var(--foreground); padding: 0.875rem; border-radius: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s; }
+    .login-btn-guest:hover { border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- LOGIN OVERLAY -->
+  <div id="loginOverlay" class="login-overlay active">
+    <div class="login-card vintage-frame">
+      <div class="login-logo">
+        <span class="logo-text">Djaloe</span>
+        <span class="logo-star">✦</span>
+        <span class="logo-text">Coffee</span>
+      </div>
+      <h2 class="login-title">Welcome Back</h2>
+      <p class="login-subtitle">Akses CMS Admin atau lanjutkan sebagai Tamu.</p>
+      
+      <div class="login-input-group">
+        <label class="login-label">Username</label>
+        <input type="text" id="loginUser" class="login-input" placeholder="Masukkan username" autocomplete="off" />
+      </div>
+      <div class="login-input-group">
+        <label class="login-label">Password</label>
+        <input type="password" id="loginPass" class="login-input" placeholder="Masukkan password" autocomplete="off" />
+      </div>
+      
+      <div id="loginError" class="login-error"></div>
+      
+      <button class="login-btn-admin" onclick="window.handleLogin()">Login Admin</button>
+      <button class="login-btn-guest" onclick="window.handleGuest()">Lanjutkan Sebagai Tamu</button>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="navbar">
+    <div class="container">
+      <div class="navbar-inner" id="navbarPill">
+
+        <!-- Logo -->
+        <button class="logo-btn" onclick="window.scrollToSection('top')">
+          <div class="logo-inner">
+            <span class="logo-line hidden-sm"></span>
+            <span class="logo-text">Djaloe</span>
+            <span class="logo-star">✦</span>
+            <span class="logo-text">Coffee</span>
+            <span class="logo-line hidden-sm"></span>
+          </div>
+        </button>
+
+        <!-- Desktop Links -->
+        <div class="nav-links" id="navLinks">
+          <button class="nav-link" onclick="window.scrollToSection('about')">About</button>
+          <button class="nav-link" onclick="window.scrollToSection('products')">Origins</button>
+          <button class="nav-link" onclick="window.scrollToSection('gallery')">Gallery</button>
+          <button class="nav-link" onclick="window.scrollToSection('blog')">Reviews</button>
+          <button class="nav-link" onclick="window.scrollToSection('contact')">Contact</button>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="nav-actions hidden-md">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" onclick="window.toggleTheme()">
+            <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button class="btn-visit" onclick="window.scrollToSection('contact')">Visit Us</button>
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="nav-mobile-actions show-md">
+          <button class="hamburger" id="hamburger" onclick="window.toggleMobileMenu()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="mobile-nav-link" onclick="window.scrollToSection('about')">About</button>
+      <button class="mobile-nav-link" onclick="window.scrollToSection('products')">Origins</button>
+      <button class="mobile-nav-link" onclick="window.scrollToSection('gallery')">Gallery</button>
+      <button class="mobile-nav-link" onclick="window.scrollToSection('blog')">Reviews</button>
+      <button class="mobile-nav-link" onclick="window.scrollToSection('contact')">Contact</button>
+      <button class="btn-visit mobile-visit" onclick="window.scrollToSection('contact')">Visit Us</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero vignette">
+    <div class="hero-bg">
+      <div class="hero-overlay-gradient"></div>
+      <div class="hero-overlay-dark"></div>
+      <div class="hero-radial-bg">
+        <div class="hero-hatch"></div>
+        <div class="hero-glow"></div>
+      </div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-text-block">
+        <div class="hero-badge fade-up" data-delay="0.1">
+          <span class="badge-line"></span>
+          <span class="badge-text">Est. 2019</span>
+          <span class="badge-dot">✦</span>
+          <span class="badge-sub">Specialty Roastery</span>
+          <span class="badge-dot">✦</span>
+          <span class="badge-sub">Bintaro</span>
+          <span class="badge-line"></span>
+        </div>
+        <h1 class="hero-h1 fade-up" data-delay="0.3">The Art of</h1>
+        <h1 class="hero-h1 italic primary fade-up" data-delay="0.42">Perfect</h1>
+        <h1 class="hero-h1 fade-up" data-delay="0.54">Coffee.</h1>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">7</div>
+          <div class="stat-label">Years Roasting</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Origins Sourced</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">11K+</div>
+          <div class="stat-label">Happy Guests</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about section-bg-background">
+    <div class="watermark">Cintai Produk Lokal</div>
+    <div class="container">
+      <div class="vintage-rule scroll-fade" data-direction="up">The Roastery Story</div>
+      <div class="about-grid">
+        <div class="about-text scroll-fade" data-direction="left">
+          <h2 class="section-h2">A Love Letter to</h2>
+          <h2 class="section-h2 italic muted">Indonesian Soil</h2>
+          <div class="about-body">
+            <p>Djaloe Coffee Roastery lahir di Bintaro pada tahun 2019 dari kecintaan kami terhadap kekayaan alam Indonesia. Kami percaya bahwa tanah vulkanik Nusantara menyimpan potensi rasa yang tak tertandingi.</p>
+            <p>Sebagai specialty roastery, kami tidak hanya menyangrai biji kopi; kami menceritakan perjalanan panjang dari petani lokal hingga ke cangkir Anda. Setiap batch di-roast dengan presisi untuk menonjolkan karakter unik dari masing-masing daerah.</p>
+          </div>
+          <div class="pull-quote">
+            <div class="pull-quote-bar"></div>
+            <div class="pull-quote-mark">"</div>
+            <p class="pull-quote-text">Cintai Produk Lokal bukan sekadar slogan, melainkan komitmen kami untuk memajukan industri kopi Tanah Air.</p>
+          </div>
+          <div class="tag-row">
+            <span class="vintage-tag">Single Origin</span>
+            <span class="vintage-tag">House Blend</span>
+            <span class="vintage-tag">Jasa Roasting</span>
+            <span class="vintage-tag">Gula Aren</span>
+          </div>
+        </div>
+        <div class="about-image-wrap vintage-frame scroll-fade" data-direction="right">
+          <div class="about-image">
+            <div class="about-image-inner">
+              <div class="about-emoji">☕</div>
+              <div class="vintage-rule"><span class="italic primary-text" style="font-family: 'Playfair Display', serif; font-style: italic;">Djaloe Roastery</span></div>
+              <div class="about-caption">Est. 2019 · Bintaro, Indonesia</div>
+            </div>
+            <div class="about-sepia-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="products section-bg-card">
+    <div class="products-grid-overlay"></div>
+    <div class="container">
+      <div class="vintage-rule scroll-fade" data-direction="up">Our Selection</div>
+      <div class="products-header">
+        <h2 class="products-title scroll-fade" data-direction="up" data-delay="0.1">
+          Curated<br><span class="italic muted font-normal">Origins</span>
+        </h2>
+        <p class="products-desc scroll-fade" data-direction="up" data-delay="0.2">
+          Enam pilihan biji kopi single origin terbaik dari penjuru Nusantara.
+        </p>
+      </div>
+      <div class="products-cards" id="productsGrid">
+        <!-- filled by JS / Firebase -->
+        <div id="loadingMsg">Memuat data Origins...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery section-bg-background">
+    <div class="container gallery-header">
+      <div class="vintage-rule scroll-fade" data-direction="up">Atmosphere</div>
+      <div class="gallery-title-row">
+        <h2 class="gallery-title scroll-fade" data-direction="up" data-delay="0.1">
+          Visual <span class="italic muted font-normal">Stories</span>
+        </h2>
+        <p class="gallery-desc scroll-fade hidden-sm" data-delay="0.2">
+          Lebih dari sekadar secangkir kopi. Ini adalah tentang proses, dedikasi, dan kultur yang terbangun di Djaloe.
+        </p>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item scroll-fade-alt" data-dir="up" data-delay="0">
+        <div class="gallery-inner g1">
+          <div class="gallery-vignette"></div>
+          <div class="gallery-dbl-border-outer"></div>
+          <div class="gallery-dbl-border-inner"></div>
+          <span class="gallery-icon">☕</span>
+          <div class="gallery-meta">
+            <div class="gallery-no">No. 01</div>
+            <div class="gallery-label">Latte Art</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item scroll-fade-alt" data-dir="down" data-delay="0.1">
+        <div class="gallery-inner g2">
+          <div class="gallery-vignette"></div>
+          <div class="gallery-dbl-border-outer"></div>
+          <div class="gallery-dbl-border-inner"></div>
+          <span class="gallery-icon">🫗</span>
+          <div class="gallery-meta">
+            <div class="gallery-no">No. 02</div>
+            <div class="gallery-label">Pour Over</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item scroll-fade-alt" data-dir="up" data-delay="0.2">
+        <div class="gallery-inner g3">
+          <div class="gallery-vignette"></div>
+          <div class="gallery-dbl-border-outer"></div>
+          <div class="gallery-dbl-border-inner"></div>
+          <span class="gallery-icon">🔥</span>
+          <div class="gallery-meta">
+            <div class="gallery-no">No. 03</div>
+            <div class="gallery-label">Roastery</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item scroll-fade-alt" data-dir="down" data-delay="0.3">
+        <div class="gallery-inner g4">
+          <div class="gallery-vignette"></div>
+          <div class="gallery-dbl-border-outer"></div>
+          <div class="gallery-dbl-border-inner"></div>
+          <span class="gallery-icon">🌿</span>
+          <div class="gallery-meta">
+            <div class="gallery-no">No. 04</div>
+            <div class="gallery-label">Harvest</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="blog" class="testimonials section-bg-card">
+    <div class="container">
+      <div class="vintage-rule scroll-fade" data-direction="up">Customer Reviews</div>
+      <div class="testimonials-header">
+        <h2 class="testimonials-title scroll-fade" data-direction="up" data-delay="0.1">
+          What They <span class="italic muted font-normal">Say</span>
+        </h2>
+        <div class="rating-stamp scroll-fade" data-direction="up" data-delay="0.2">
+          <div class="rating-left">
+            <div class="rating-number">5.0</div>
+            <div class="stars">★★★★★</div>
+            <div class="rating-label">Google Rating</div>
+          </div>
+          <div class="rating-divider"></div>
+          <div class="rating-right">
+            <div class="google-star">★</div>
+            <div class="google-text">Google</div>
+            <div class="google-text">Maps</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <!-- filled by JS / Firebase -->
+      </div>
+      <div class="testimonials-cta scroll-fade" data-direction="up" data-delay="0.3">
+        <a href="https://linktr.ee/Djaloecoffeeroastery" target="_blank" rel="noopener noreferrer" class="btn-reviews">
+          Lihat Selengkapnya Tentang Kami
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact section-bg-background">
+    <div class="contact-hatch"></div>
+    <div class="container">
+      <div class="vintage-rule scroll-fade" data-direction="up">Connect With Us</div>
+      <div class="contact-grid">
+        <div class="contact-left scroll-fade" data-direction="up">
+          <h2 class="section-h2">Let's Talk</h2>
+          <h2 class="section-h2 italic muted">Coffee.</h2>
+          <p class="contact-desc">
+            Tertarik untuk berkolaborasi, supply biji kopi untuk kedai Anda, atau sekadar bertanya tentang profil roasting kami? Hubungi kami langsung.
+          </p>
+          <div class="contact-list">
+            <a href="https://wa.me/6287872639755" target="_blank" rel="noopener noreferrer" class="contact-item contact-item-link">
+              <div class="contact-icon contact-icon-primary">📱</div>
+              <div class="contact-info">
+                <div class="contact-title">WhatsApp Kami</div>
+                <div class="contact-sub">+62 878 7263 9755</div>
+              </div>
+              <div class="contact-arrow">→</div>
+            </a>
+            <div class="contact-item">
+              <div class="contact-icon contact-icon-muted">📍</div>
+              <div class="contact-info">
+                <div class="contact-title">Lokasi Roastery</div>
+                <div class="contact-sub">Bintaro, Tangerang Selatan, Indonesia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right scroll-fade" data-direction="up" data-delay="0.15">
+          <div class="contact-card vintage-frame">
+            <h3 class="contact-card-title">Find Us Online</h3>
+            <p class="contact-card-sub">Ikuti kami di media sosial</p>
+            <div class="social-grid">
+              <a href="https://www.instagram.com/djaloecoffeeroastery" class="social-item">
+                <span class="social-icon">📸</span>
+                <span class="social-label">Instagram</span>
+              </a>
+              <a href="https://www.tiktok.com/@djaloecoffeeroastery1" class="social-item">
+                <span class="social-icon">🎵</span>
+                <span class="social-label">TikTok</span>
+              </a>
+            </div>
+            <div class="store-section">
+              <h4 class="store-title">Official Store</h4>
+              <div class="store-list">
+                <a href="https://tk.tokopedia.com/ZSH5Ws53L/" class="store-item">
+                  <span>Tokopedia</span>
+                  <span>→</span>
+                </a>
+                <a href="https://vt.tiktok.com/ZSH5WGEBe/?page=Mall" class="store-item">
+                  <span>TikTok Shop</span>
+                  <span>→</span>
+                </a>
+                <a href="https://gofood.link/a/Gx3zyyh" class="store-item">
+                  <span>Gofood</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top vintage-rule">
+      <span class="footer-top-text">Specialty Coffee Roastery · Bintaro, Indonesia</span>
+    </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="footer-line"></span>
+          <span class="footer-logo-text">Djaloe</span>
+          <span class="footer-star">✦</span>
+          <span class="footer-logo-text">Coffee</span>
+          <span class="footer-line"></span>
+        </div>
+        <div class="footer-tagline">Cintai Produk Lokal</div>
+      </div>
+      <div class="footer-copy">
+        <p class="footer-copyright">© <span id="year"></span> Djaloe Coffee Roastery. All rights reserved.</p>
+        <p class="footer-est">Est. 2019 · Bintaro</p>
+        <button class="admin-link" onclick="window.openCms()">🛠 Panel Admin (CMS)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CMS MODAL UI -->
+  <div id="cmsOverlay" class="cms-overlay">
+    <div class="cms-modal">
+      <div class="cms-header">
+        <div class="cms-title">Djaloe CMS</div>
+        <button class="cms-close" onclick="window.closeCms()">&times;</button>
+      </div>
+      <div class="cms-tabs">
+        <div id="tabProducts" class="cms-tab active" onclick="window.switchTab('products')">Produk / Origins</div>
+        <div id="tabTestimonials" class="cms-tab" onclick="window.switchTab('testimonials')">Testimonials</div>
+      </div>
+      <div class="cms-body">
+        
+        <!-- CMS Products -->
+        <div id="cmsProductsView">
+          <button class="btn-add" onclick="window.showProductForm()">+ Tambah Produk Baru</button>
+          <div id="cmsProductsList" class="cms-list"></div>
+          
+          <div id="cmsProductForm" class="cms-form">
+            <h3 style="font-family: var(--font-serif); margin-bottom: 0.5rem;" id="prodFormTitle">Tambah Produk</h3>
+            <input type="hidden" id="prodId" />
+            <div class="cms-form-group">
+              <label>Nama Produk</label>
+              <input type="text" id="prodName" placeholder="Contoh: Sumatra Gayo" />
+            </div>
+            <div class="cms-form-group">
+              <label>Asal / Lokasi</label>
+              <input type="text" id="prodOrigin" placeholder="Contoh: Aceh Tengah, Sumatra" />
+            </div>
+            <div class="cms-form-group">
+              <label>Tingkat Roasting</label>
+              <select id="prodRoast">
+                <option value="Light">Light</option>
+                <option value="Medium">Medium</option>
+                <option value="Medium-Dark">Medium-Dark</option>
+                <option value="Dark">Dark</option>
+              </select>
+            </div>
+            <div class="cms-form-group">
+              <label>Deskripsi Singkat</label>
+              <textarea id="prodDesc" placeholder="Jelaskan karakteristik kopi ini..."></textarea>
+            </div>
+            <div class="cms-form-group">
+              <label>Notes (Pisahkan dengan koma)</label>
+              <input type="text" id="prodNotes" placeholder="Contoh: Dark Chocolate, Rempah, Earthy" />
+            </div>
+            <div class="cms-form-actions">
+              <button class="cms-btn-cancel" onclick="window.hideProductForm()">Batal</button>
+              <button class="cms-btn-save" onclick="window.saveProduct()">Simpan Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CMS Testimonials -->
+        <div id="cmsTestimonialsView" style="display:none;">
+          <button class="btn-add" onclick="window.showTestiForm()">+ Tambah Review Baru</button>
+          <div id="cmsTestimonialsList" class="cms-list"></div>
+          
+          <div id="cmsTestiForm" class="cms-form">
+            <h3 style="font-family: var(--font-serif); margin-bottom: 0.5rem;" id="testiFormTitle">Tambah Review</h3>
+            <input type="hidden" id="testiId" />
+            <div class="cms-form-group">
+              <label>Nama Pelanggan</label>
+              <input type="text" id="testiName" placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div class="cms-form-group">
+              <label>Lokasi / Cabang</label>
+              <input type="text" id="testiLocation" placeholder="Contoh: Bintaro, Tansel" />
+            </div>
+            <div class="cms-form-group">
+              <label>Rating (1-5)</label>
+              <input type="number" id="testiRating" min="1" max="5" value="5" />
+            </div>
+            <div class="cms-form-group">
+              <label>Waktu Review</label>
+              <input type="text" id="testiDate" placeholder="Contoh: 2 minggu lalu" />
+            </div>
+            <div class="cms-form-group">
+              <label>Isi Review</label>
+              <textarea id="testiReview" placeholder="Tulis pengalaman pelanggan..."></textarea>
+            </div>
+            <div class="cms-form-actions">
+              <button class="cms-btn-cancel" onclick="window.hideTestiForm()">Batal</button>
+              <button class="cms-btn-save" onclick="window.saveTesti()">Simpan Data</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, doc, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ─── Default Fallback Data (Akan dimasukkan ke database jika kosong) ─── */
+    const defaultProducts = [
+      { colorId: "gayo", name: "Sumatra Gayo", origin: "Aceh Tengah, Sumatra", description: "Kopi single origin dengan notes rempah, dark chocolate, dan low acidity. Body yang tebal khas Sumatra.", roastLevel: "Medium-Dark", notes: "Dark Chocolate, Rempah, Earthy" },
+      { colorId: "flores", name: "Flores Bajawa", origin: "Ngada, Flores", description: "Karakteristik floral, karamel, dan sedikit nutty. Aroma yang sangat wangi dengan acidity medium.", roastLevel: "Medium", notes: "Floral, Karamel, Nutty" },
+      { colorId: "temanggung", name: "Robusta Temanggung", origin: "Temanggung, Jawa Tengah", description: "Robusta premium dengan notes tembakau dan dark cocoa. Sangat cocok untuk es kopi susu.", roastLevel: "Dark", notes: "Tembakau, Dark Cocoa, Bold" },
+      { colorId: "toraja", name: "Toraja Sapan", origin: "Toraja Utara, Sulawesi", description: "Profil rasa yang kompleks dengan notes dried fruit, dark berry, dan finish yang panjang. Iconic.", roastLevel: "Medium", notes: "Dried Fruit, Dark Berry, Winey" },
+      { colorId: "java", name: "Java Preanger", origin: "Pengalengan, Jawa Barat", description: "Arabika Java klasik dengan body sedang, notes caramel, citrus ringan, dan acidity yang cerah.", roastLevel: "Light", notes: "Caramel, Citrus, Clean" },
+      { colorId: "bali", name: "Bali Kintamani", origin: "Kintamani, Bali", description: "Ditanam di lereng Gunung Batur. Citrus yang cerah, body ringan, dan aroma bunga yang khas.", roastLevel: "Light", notes: "Citrus, Floral, Bright" }
+    ];
+
+    const defaultTestimonials = [
+      { name: "Budi Santoso", location: "Bintaro, Tansel", rating: 5, review: "Kopi Gayo-nya luar biasa! Body-nya tebal, aromanya mantap. Sudah langganan sejak 2020 dan nggak pernah kecewa. Roasting-nya konsisten dan selalu fresh.", date: "2 minggu lalu" },
+      { name: "Hendra Wijaya", location: "Serpong, Tansel", rating: 5, review: "Beli Flores Bajawa untuk pour over di rumah. Aromanya floral banget, acidity-nya pas. Kedai kopi langganan saya selalu stok Djaloe. Highly recommended!", date: "1 bulan lalu" },
+      { name: "Siti Rahayu", location: "Pondok Aren, Tansel", rating: 5, review: "Pesen Toraja Sapan, langsung jatuh cinta. Notes dark berry-nya unik banget. Packaging rapi, pengiriman cepat. Djaloe Coffee memang beda kualitasnya!", date: "3 minggu lalu" }
+    ];
+
+    /* ─── Firebase Setup ─── */
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    let user = null;
+    let products = [];
+    let testimonials = [];
+    
+    // Custom Admin Logic (Login Auth Front-End)
+    window.isAdmin = false;
+    
+    function checkAuthStatus() {
+      const status = sessionStorage.getItem('djaloe_auth');
+      if (status === 'admin') {
+        window.isAdmin = true;
+        closeLogin();
+      } else if (status === 'guest') {
+        window.isAdmin = false;
+        closeLogin();
+      }
+    }
+
+    window.handleLogin = function() {
+      const userVal = document.getElementById('loginUser').value;
+      const passVal = document.getElementById('loginPass').value;
+      if (userVal === 'admindjaloe123' && passVal === 'djaloeroastery123') {
+        sessionStorage.setItem('djaloe_auth', 'admin');
+        window.isAdmin = true;
+        closeLogin();
+      } else {
+        document.getElementById('loginError').innerText = 'Username atau password salah!';
+      }
+    };
+
+    window.handleGuest = function() {
+      sessionStorage.setItem('djaloe_auth', 'guest');
+      window.isAdmin = false;
+      closeLogin();
+    };
+
+    function closeLogin() {
+      document.body.classList.remove('locked');
+      document.getElementById('loginOverlay').classList.remove('active');
+      
+      // Sembunyikan tombol CMS di footer jika bukan admin
+      const adminBtn = document.querySelector('.admin-link');
+      if (adminBtn) {
+        adminBtn.style.display = window.isAdmin ? 'inline-block' : 'none';
+      }
+    }
+
+    // Auth Initialization
+    async function initAuth() {
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else {
+        await signInAnonymously(auth);
+      }
+    }
+
+    initAuth();
+    onAuthStateChanged(auth, (u) => {
+      user = u;
+      if (user) {
+        loadDataFromCMS();
+      }
+    });
+
+    /* ─── Data Synchronisation (Real-time CMS) ─── */
+    function loadDataFromCMS() {
+      const prodRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+      const testiRef = collection(db, 'artifacts', appId, 'public', 'data', 'testimonials');
+
+      // Sync Products
+      onSnapshot(prodRef, (snapshot) => {
+        if (snapshot.empty && products.length === 0) {
+          // Seed initial products data
+          defaultProducts.forEach(async (p) => { await addDoc(prodRef, p); });
+        } else {
+          products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          renderProducts();
+          renderCmsProducts(); // Update admin panel if open
+        }
+      }, (err) => console.error("Firebase Error: ", err));
+
+      // Sync Testimonials
+      onSnapshot(testiRef, (snapshot) => {
+        if (snapshot.empty && testimonials.length === 0) {
+          // Seed initial testimonials data
+          defaultTestimonials.forEach(async (t) => { await addDoc(testiRef, t); });
+        } else {
+          testimonials = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          renderTestimonials();
+          renderCmsTestimonials(); // Update admin panel if open
+        }
+      }, (err) => console.error("Firebase Error: ", err));
+    }
+
+    /* ─── Front-End Rendering Functions ─── */
+    function getRoastClass(level) {
+      const map = { 'Light': 'roast-light', 'Medium': 'roast-medium', 'Medium-Dark': 'roast-medium-dark', 'Dark': 'roast-dark' };
+      return map[level] || 'roast-medium';
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      if (products.length === 0) {
+        grid.innerHTML = '<div id="loadingMsg">Memuat data...</div>';
+        return;
+      }
+
+      grid.innerHTML = products.map((p, idx) => {
+        const bgClass = p.colorId ? `bg-${p.colorId}` : 'bg-default';
+        const notesArray = p.notes ? p.notes.split(',').map(n => n.trim()) : [];
+        return `
+          <div class="product-card scroll-card visible" style="opacity: 1; transform: none;" data-delay="${idx * 0.1}">
+            <div class="product-img ${bgClass}">
+              <div class="product-vignette"></div>
+              <div class="product-number">No.${String(idx + 1).padStart(2, '0')}</div>
+              <div class="product-roast-badge ${getRoastClass(p.roastLevel)}">${p.roastLevel}</div>
+              <span class="product-icon">☕</span>
+              <div class="product-origin-label">${p.origin}</div>
+            </div>
+            <div class="product-info">
+              <div class="product-origin-tag">${p.origin}</div>
+              <h4 class="product-name">${p.name}</h4>
+              <p class="product-desc">${p.description}</p>
+              <div class="product-notes">
+                ${notesArray.map(n => `<span class="product-note">${n}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStars(n) {
+      return Array.from({ length: 5 }, (_, i) => `
+        <svg class="${i < n ? 'star-filled' : 'star-empty'}" width="14" height="14" viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      `).join('');
+    }
+
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonialsGrid');
+      if (!grid) return;
+      grid.innerHTML = testimonials.map((t, i) => {
+        const initial = t.name ? t.name.charAt(0).toUpperCase() : '?';
+        return `
+          <div class="testimonial-card vintage-frame scroll-card visible" style="opacity: 1; transform: none;" data-delay="${i * 0.07}">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">${t.review}</p>
+            <div class="testimonial-footer">
+              <div class="testimonial-author">
+                <div class="author-avatar">${initial}</div>
+                <div>
+                  <div class="author-name">${t.name}</div>
+                  <div class="author-loc">${t.location}</div>
+                </div>
+              </div>
+              <div class="testimonial-stars">${renderStars(t.rating)}</div>
+            </div>
+            <div class="testimonial-date">${t.date} · Google Maps</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ─── UI Interactivity Functions ─── */
+    window.scrollToSection = function(id) {
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu) mobileMenu.classList.remove('open');
+      if (id === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    let isDark = false;
+    window.toggleTheme = function() {
+      isDark = !isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      const moon = document.getElementById('iconMoon');
+      const sun = document.getElementById('iconSun');
+      if (moon) moon.style.display = isDark ? 'none' : 'block';
+      if (sun)  sun.style.display  = isDark ? 'block' : 'none';
+    };
+
+    window.toggleMobileMenu = function() {
+      const menu = document.getElementById('mobileMenu');
+      if(menu) menu.classList.toggle('open');
+    };
+
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    function setYear() {
+      const el = document.getElementById('year');
+      if (el) el.textContent = new Date().getFullYear();
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuthStatus(); // Cek status login saat pertama kali halaman di-load
+      setYear();
+      // Scroll observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setTimeout(() => { entry.target.classList.add('visible'); }, parseFloat(entry.target.dataset.delay || 0) * 1000);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '-50px 0px' });
+      document.querySelectorAll('.scroll-fade, .scroll-fade-alt, .fade-up').forEach(el => observer.observe(el));
+    });
+
+    /* ═══════════════════════════════════════════════
+       CMS / PANEL ADMIN LOGIC
+       ═══════════════════════════════════════════════ */
+    window.openCms = function() { 
+      if (!window.isAdmin) return; // Cegah guest yang mencoba membuka lewat console
+      document.getElementById('cmsOverlay').classList.add('active'); 
+      renderCmsProducts(); 
+    };
+    window.closeCms = function() { document.getElementById('cmsOverlay').classList.remove('active'); };
+    
+    window.switchTab = function(tab) {
+      document.getElementById('tabProducts').classList.remove('active');
+      document.getElementById('tabTestimonials').classList.remove('active');
+      document.getElementById('cmsProductsView').style.display = 'none';
+      document.getElementById('cmsTestimonialsView').style.display = 'none';
+      
+      if(tab === 'products') {
+        document.getElementById('tabProducts').classList.add('active');
+        document.getElementById('cmsProductsView').style.display = 'block';
+        renderCmsProducts();
+      } else {
+        document.getElementById('tabTestimonials').classList.add('active');
+        document.getElementById('cmsTestimonialsView').style.display = 'block';
+        renderCmsTestimonials();
+      }
+    };
+
+    /* --- CMS Products --- */
+    function renderCmsProducts() {
+      const list = document.getElementById('cmsProductsList');
+      if(!list) return;
+      list.innerHTML = products.map(p => `
+        <div class="cms-item">
+          <div class="cms-item-info">
+            <strong>${p.name}</strong>
+            <span>${p.origin} • ${p.roastLevel}</span>
+          </div>
+          <div class="cms-actions">
+            <button class="cms-btn btn-edit" onclick="window.editProduct('${p.id}')">Edit</button>
+            <button class="cms-btn btn-delete" onclick="window.deleteProduct('${p.id}')">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.showProductForm = function() {
+      document.getElementById('cmsProductsList').style.display = 'none';
+      document.getElementById('cmsProductForm').classList.add('active');
+      document.querySelector('#cmsProductsView .btn-add').style.display = 'none';
+      
+      // Clear form
+      document.getElementById('prodFormTitle').innerText = "Tambah Produk Baru";
+      document.getElementById('prodId').value = "";
+      document.getElementById('prodName').value = "";
+      document.getElementById('prodOrigin').value = "";
+      document.getElementById('prodRoast').value = "Medium";
+      document.getElementById('prodDesc').value = "";
+      document.getElementById('prodNotes').value = "";
+    };
+
+    window.hideProductForm = function() {
+      document.getElementById('cmsProductsList').style.display = 'flex';
+      document.getElementById('cmsProductForm').classList.remove('active');
+      document.querySelector('#cmsProductsView .btn-add').style.display = 'block';
+    };
+
+    window.editProduct = function(id) {
+      const p = products.find(x => x.id === id);
+      if(!p) return;
+      window.showProductForm();
+      document.getElementById('prodFormTitle').innerText = "Edit Produk";
+      document.getElementById('prodId').value = p.id;
+      document.getElementById('prodName').value = p.name || '';
+      document.getElementById('prodOrigin').value = p.origin || '';
+      document.getElementById('prodRoast').value = p.roastLevel || 'Medium';
+      document.getElementById('prodDesc').value = p.description || '';
+      document.getElementById('prodNotes').value = p.notes || '';
+    };
+
+    window.saveProduct = async function() {
+      if(!user || !window.isAdmin) return;
+      const id = document.getElementById('prodId').value;
+      const data = {
+        name: document.getElementById('prodName').value,
+        origin: document.getElementById('prodOrigin').value,
+        roastLevel: document.getElementById('prodRoast').value,
+        description: document.getElementById('prodDesc').value,
+        notes: document.getElementById('prodNotes').value,
+        colorId: id ? (products.find(x=>x.id===id).colorId || 'default') : 'default' 
+      };
+
+      try {
+        if(id) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), data);
+        } else {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'products'), data);
+        }
+        window.hideProductForm();
+      } catch (e) { console.error("Error saving product: ", e); }
+    };
+
+    window.deleteProduct = async function(id) {
+      if(!user || !window.isAdmin) return;
+      // In a real app we would use confirm(), but skipping to respect environment rules
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+      } catch (e) { console.error("Error deleting product", e); }
+    };
+
+    /* --- CMS Testimonials --- */
+    function renderCmsTestimonials() {
+      const list = document.getElementById('cmsTestimonialsList');
+      if(!list) return;
+      list.innerHTML = testimonials.map(t => `
+        <div class="cms-item">
+          <div class="cms-item-info">
+            <strong>${t.name} ⭐${t.rating}</strong>
+            <span>"${t.review.substring(0, 40)}..."</span>
+          </div>
+          <div class="cms-actions">
+            <button class="cms-btn btn-edit" onclick="window.editTesti('${t.id}')">Edit</button>
+            <button class="cms-btn btn-delete" onclick="window.deleteTesti('${t.id}')">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.showTestiForm = function() {
+      document.getElementById('cmsTestimonialsList').style.display = 'none';
+      document.getElementById('cmsTestiForm').classList.add('active');
+      document.querySelector('#cmsTestimonialsView .btn-add').style.display = 'none';
+      
+      document.getElementById('testiFormTitle').innerText = "Tambah Review";
+      document.getElementById('testiId').value = "";
+      document.getElementById('testiName').value = "";
+      document.getElementById('testiLocation').value = "";
+      document.getElementById('testiRating').value = "5";
+      document.getElementById('testiDate').value = "";
+      document.getElementById('testiReview').value = "";
+    };
+
+    window.hideTestiForm = function() {
+      document.getElementById('cmsTestimonialsList').style.display = 'flex';
+      document.getElementById('cmsTestiForm').classList.remove('active');
+      document.querySelector('#cmsTestimonialsView .btn-add').style.display = 'block';
+    };
+
+    window.editTesti = function(id) {
+      const t = testimonials.find(x => x.id === id);
+      if(!t) return;
+      window.showTestiForm();
+      document.getElementById('testiFormTitle').innerText = "Edit Review";
+      document.getElementById('testiId').value = t.id;
+      document.getElementById('testiName').value = t.name || '';
+      document.getElementById('testiLocation').value = t.location || '';
+      document.getElementById('testiRating').value = t.rating || 5;
+      document.getElementById('testiDate').value = t.date || '';
+      document.getElementById('testiReview').value = t.review || '';
+    };
+
+    window.saveTesti = async function() {
+      if(!user || !window.isAdmin) return;
+      const id = document.getElementById('testiId').value;
+      const data = {
+        name: document.getElementById('testiName').value,
+        location: document.getElementById('testiLocation').value,
+        rating: parseInt(document.getElementById('testiRating').value) || 5,
+        date: document.getElementById('testiDate').value,
+        review: document.getElementById('testiReview').value
+      };
+
+      try {
+        if(id) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'testimonials', id), data);
+        } else {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'testimonials'), data);
+        }
+        window.hideTestiForm();
+      } catch (e) { console.error("Error saving testimonial: ", e); }
+    };
+
+    window.deleteTesti = async function(id) {
+      if(!user || !window.isAdmin) return;
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'testimonials', id));
+      } catch (e) { console.error("Error deleting testimonial", e); }
+    };
+
+  </script>
+</body>
+</html>
